@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Best Friend | Happy Birthday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#100f1b;--panel:#1a1929;--pink:#f3a6c8;--gold:#e8c88c;--muted:#b9b5c8;--white:#fff9fc}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 15%,#39213d 0,transparent 34%),radial-gradient(circle at 85% 80%,#26304a 0,transparent 35%),var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:35px 35px}
+.wrap{min-height:100vh;display:grid;place-items:center;padding:28px 16px}.card{position:relative;width:min(760px,100%);min-height:570px;padding:clamp(28px,6vw,62px);border:1px solid #ffffff20;border-radius:28px;background:linear-gradient(145deg,#211e32ee,#171827f2);box-shadow:0 30px 90px #0008;overflow:hidden;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.card:before,.card:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #f3a6c833;border-radius:50%;pointer-events:none}.card:before{top:-145px;left:-100px}.card:after{bottom:-155px;right:-90px}
+.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:11px;font-weight:700}.hero-icon{font-size:62px;margin:18px 0 8px;filter:drop-shadow(0 8px 18px #f3a6c855);animation:float 3s ease-in-out infinite}
+h1,h2{font-family:'Playfair Display',serif;font-weight:600;margin:12px 0}h1{font-size:clamp(38px,7vw,65px);line-height:1.08}h2{font-size:clamp(30px,5vw,45px)}.accent{color:var(--pink);font-style:italic}.lead{max-width:530px;margin:16px auto;color:var(--muted);font-size:16px;line-height:1.85}.divider{width:65px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px auto}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}.btn{border:1px solid #f3a6c855;background:transparent;color:var(--white);padding:13px 22px;border-radius:999px;font:600 14px 'DM Sans';cursor:pointer;transition:.25s}.btn.primary{background:linear-gradient(110deg,#d77eaa,#a77cc8);border:0;color:#1b1422;box-shadow:0 8px 24px #d77eaa44}.btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px #0005}.btn:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.page{display:none;animation:appear .55s ease}.page.active{display:block}.dots{display:flex;justify-content:center;gap:8px;margin-top:30px}.dot{width:7px;height:7px;border-radius:9px;background:#ffffff30;transition:.3s}.dot.active{width:25px;background:var(--pink)}
+.note{max-width:520px;margin:22px auto 0;padding:23px;border:1px solid #ffffff18;border-radius:18px;background:#ffffff08;color:#e8e2ef;line-height:1.9;text-align:left}
+.signature{font-family:'Playfair Display',serif;color:var(--gold);font-size:24px;margin-top:25px}
+.confetti{position:fixed;top:-20px;width:8px;height:12px;pointer-events:none;animation:fall linear forwards;z-index:5}
+@keyframes float{50%{transform:translateY(-10px) rotate(4deg)}}@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@keyframes fall{to{transform:translateY(110vh) rotate(650deg);opacity:0}}
+@media(max-width:520px){.card{min-height:610px;padding:30px 22px}.lead{font-size:14px}.btn{padding:12px 17px}}
+</style>
+</head>
+<body>
+<div class="wrap"><main class="card" aria-live="polite">
+<section class="page active" data-page="0">
+<div class="eyebrow">A little surprise, made with love</div><div class="hero-icon">🎁</div>
+<h1>For My <span class="accent">Favourite</span><br>Human</h1>
+<p class="lead">Some people make life brighter just by being in it. Today, this little surprise is all about celebrating you.</p>
+<div class="divider"></div><p class="lead">Ready to open your birthday surprise?</p>
+<div class="actions"><button class="btn primary" onclick="go(1)">Open your card ✨</button></div>
+</section>
+<section class="page" data-page="1">
+<div class="eyebrow">Page 02 · Your special day</div><div class="hero-icon">🎂</div>
+<h2>Happy Birthday,<br><span class="accent">Best Friend!</span></h2>
+<p class="lead">May your day be filled with warm hugs, genuine smiles, beautiful surprises and all the little things that make your heart happy.</p>
+<div class="actions"><button class="btn" onclick="go(0)">← Back</button><button class="btn primary" onclick="go(2)">Next page →</button></div>
+</section>
+<section class="page" data-page="2">
+<div class="eyebrow">Page 03 · A little reminder</div><div class="hero-icon">💗</div>
+<h2>You're one of a <span class="accent">kind</span></h2>
+<div class="note">Thank you for being the person I can laugh with, share random thoughts with, and count on through the ups and downs. Your friendship is a gift I never take for granted. I hope this new chapter brings you peace, success, endless laughter and dreams coming true.</div>
+<div class="actions"><button class="btn" onclick="go(1)">← Back</button><button class="btn primary" onclick="go(3)">One more thing 💌</button></div>
+</section>
+<section class="page" data-page="3">
+<div class="eyebrow">Page 04 · From the heart</div><div class="hero-icon">🌷</div>
+<h2>Keep shining,<br><span class="accent">always.</span></h2>
+<p class="lead">No matter how busy life gets or how many miles come between us, I’ll always be cheering for you. Stay happy, stay blessed, and never stop being your wonderful self.</p>
+<div class="signature">With lots of love, your best friend ♡</div>
+<div class="actions"><button class="btn" onclick="go(2)">← Back</button><button class="btn primary" onclick="celebrate()">Celebrate! 🎉</button></div>
+</section>
+<div class="dots" aria-label="Page progress"><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+</main></div>
+<script>
+const pages=[...document.querySelectorAll('.page')],dots=[...document.querySelectorAll('.dot')];
+function go(n){pages.forEach((p,i)=>p.classList.toggle('active',i===n));dots.forEach((d,i)=>d.classList.toggle('active',i===n));}
+function celebrate(){for(let i=0;i<75;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#f3a6c8','#e8c88c','#b99add','#ffffff'][i%4];c.style.animationDuration=(2+Math.random()*3)+'s';c.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),6000)}}
+</script>
+</body></html>
